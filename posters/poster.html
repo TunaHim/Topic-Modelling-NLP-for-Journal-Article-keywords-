@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Poster · Topic modelling of energy-research keywords</title>
+<link rel="stylesheet" href="poster.css">
+<style>:root { --a1: #6b4fc8; --a1dark: #4e36a0; --a1light: #c3b5f2; --a2: #2a78d6; --tint: #efebfb; } .b { --c: #2a78d6; }
+table.agree td.m { text-align:center; color: var(--a1dark); font-size: 15pt; } table.agree th { text-align:center; } table.agree th:first-child { text-align:left; }
+table.t td:first-child { font-weight: 600; color: var(--navy); white-space: nowrap; }</style>
+</head>
+<body>
+<header>
+  <div>
+    <p class="kind">Natural language processing · unsupervised learning</p>
+    <h1>What Does Energy Research Write About?
+      <span>Hidden topics in the keywords of 3,395 journal articles, compared across four topic models</span></h1>
+    <p class="byline"><b>Himansu Kesari Pradhan</b> · portfolio project, 2023 · github.com/TunaHim/Topic-Modelling-NLP-for-Journal-Article-keywords-</p>
+  </div>
+  <div class="qr"><img src="figures/qr.svg" alt="QR code to the GitHub repository"><small>Code and executed<br>notebook on GitHub</small></div>
+</header>
+
+<div class="message">Four different topic models recover largely the same core themes of energy research: <b>batteries and materials</b>,
+<b>power grids and control</b>, <b>carbon capture and policy</b>, <b>heat and flow</b>, and <b>machine learning</b> for energy.</div>
+
+<main>
+<div class="col">
+  <section>
+    <h2>Question</h2>
+    <p class="question">Which research themes are hidden in a large energy journal, and do different topic-modelling methods find the same ones?</p>
+  </section>
+  <section>
+    <h2>Data</h2>
+    <p>Title, date, abstract and keywords of <b>3,395 articles</b> from <i>Frontiers in Energy Research</i> research topics
+      (to March 2023), scraped with BeautifulSoup. Only the author keywords are modelled: short, dense and cheap to process.</p>
+    <div class="callouts">
+      <div class="co"><b>3,395</b><strong>articles</strong><span>one keyword list each</span></div>
+      <div class="co"><b>6,555</b><strong>distinct terms</strong><span>after tokenising</span></div>
+      <div class="co"><b>4</b><strong>topic models</strong><span>compared on the same data</span></div>
+    </div>
+  </section>
+  <section>
+    <h2>Pipeline</h2>
+    <div class="steps" style="--n:4">
+      <div class="step"><b>1 · Clean</b>remove symbols, lower-case, tokenise</div>
+      <div class="step"><b>2 · Normalise</b>stop-words removed, lemmatised (NLTK)</div>
+      <div class="step"><b>3 · Represent</b>bag of words and TF-IDF matrix</div>
+      <div class="step"><b>4 · Model</b>LDA, NMF, CorEx, Top2Vec, six topics each</div>
+    </div>
+    <table class="t" style="margin-top:2mm">
+      <tr><td>LDA</td><td>probabilistic word–topic mixtures (gensim); tuned with coherence, visualised with pyLDAvis</td></tr>
+      <tr><td>NMF</td><td>factorises the TF-IDF matrix into topics and article weights (scikit-learn)</td></tr>
+      <tr><td>CorEx</td><td>maximises shared information; run unsupervised and with anchor words (e.g. wind + turbine)</td></tr>
+      <tr><td>Top2Vec</td><td>Universal Sentence Encoder embeddings, clusters found automatically (20 → reduced to 6)</td></tr>
+    </table>
+  </section>
+  <section class="b">
+    <h2><small>Result 3 · choosing k</small>How many topics?</h2>
+    <img class="fig" src="figures/lda_coherence.svg" alt="LDA coherence against number of topics" style="width:92%;margin:1.5mm auto">
+    <p class="cap">LDA coherence (c_v) for 5–18 topics. Coherence keeps rising to 16 topics, but six keep the themes broad and readable.</p>
+  </section>
+</div>
+
+<div class="col">
+  <section>
+    <h2><small>Result 1 · themes</small>Six topics found by NMF</h2>
+    <img class="fig" src="figures/nmf_topic_sizes.svg" alt="Number of articles per NMF topic">
+    <p class="cap">Articles assigned to their strongest NMF topic. Topic names are ours, from each topic's top words below.</p>
+    <table class="t">
+      <tr><td>Heat &amp; flow</td><td>heat, transfer, flow, thermal, simulation, reactor</td></tr>
+      <tr><td>Power &amp; grid</td><td>power, control, frequency, wind, grid, stability</td></tr>
+      <tr><td>Machine learning</td><td>network, learning, neural, deep, prediction, forecasting</td></tr>
+      <tr><td>Energy systems</td><td>energy, renewable, storage, solar, management, microgrid</td></tr>
+      <tr><td>Carbon</td><td>carbon, CO₂, capture, emission, utilisation</td></tr>
+      <tr><td>Batteries</td><td>battery, lithium, ion, solid, electrolyte, cathode</td></tr>
+    </table>
+  </section>
+  <section>
+    <h2><small>Result 2 · agreement</small>Do the methods agree?</h2>
+    <table class="t agree"><tr><th>Theme</th><th>LDA</th><th>NMF</th><th>CorEx</th><th>CorEx<br>anchored</th><th>Top2Vec</th></tr><tr><td>Batteries &amp; electrolytes</td><td class="m">●</td><td class="m">●</td><td class="m">●</td><td class="m">●</td><td class="m">●</td></tr><tr><td>Power, grid &amp; control</td><td class="m">○</td><td class="m">●</td><td class="m">●</td><td class="m">●</td><td class="m">○</td></tr><tr><td>Machine learning &amp; forecasting</td><td class="m">○</td><td class="m">●</td><td class="m">●</td><td class="m">●</td><td class="m">●</td></tr><tr><td>Carbon, emissions &amp; policy</td><td class="m">●</td><td class="m">●</td><td class="m">●</td><td class="m">●</td><td class="m">○</td></tr><tr><td>Heat transfer &amp; flow</td><td class="m">○</td><td class="m">●</td><td class="m">●</td><td class="m">–</td><td class="m">●</td></tr><tr><td>Biomass &amp; bio-fuels</td><td class="m">●</td><td class="m">–</td><td class="m">●</td><td class="m">●</td><td class="m">●</td></tr></table>
+    <p class="cap">● a clear topic for this theme · ○ the theme's words appear, mixed into a broader topic · – not found. Read from each model's top words in the notebook.</p>
+    <div class="find">Batteries are a clear topic in <b>every</b> method; carbon, machine learning and bio-fuels in <b>four of five</b>. Anchored CorEx also separates smaller niches
+      (wave and marine energy, oil reservoirs and fracturing) that the other methods merge into broader topics.</div>
+  </section>
+</div>
+
+<div class="col">
+  <section class="b">
+    <h2><small>Result 4 · embeddings</small>Top2Vec word clouds</h2>
+    <img class="fig" src="figures/wordcloud_topic0.png" alt="Word cloud of Top2Vec topic 0">
+    <img class="fig" src="figures/wordcloud_topic1.png" alt="Word cloud of Top2Vec topic 1">
+    <p class="cap">Top2Vec's two largest topics: methods (algorithm, forecasting, neural, detection) and materials and fuels
+      (biomass, microbial, hydrogen, photovoltaic).</p>
+  </section>
+  <section class="take">
+    <h2>Take-home</h2>
+    <ol>
+      <li>Keywords alone are enough to <b>map a journal's research landscape</b> quickly.</li>
+      <li>Agreement between <b>four independent methods</b> is a useful check that topics are real, not artefacts.</li>
+    </ol>
+  </section>
+  <section style="--c:#7a8396">
+    <h2 style="font-size:16pt">Limitations</h2>
+    <p class="small">The number of topics is a judgement call; topic names are interpretations. Keywords only, not abstracts.
+      One journal and one snapshot in time, so no trends over years.</p>
+  </section>
+</div>
+</main>
+
+<footer>
+  <span>Data: Frontiers in Energy Research (article keywords, scraped March 2023) · Tools: NLTK, gensim, scikit-learn, CorEx, Top2Vec, pyLDAvis</span>
+  <span>Topic-size and coherence charts drawn for this poster from the repository's data and notebook output</span>
+</footer>
+</body>
+</html>

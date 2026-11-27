@@ -1,6 +1,16 @@
 # Topic-Modelling-NLP-for-Journal-Article-keywords-
 Extracting Hidden Topics
 
+## Poster
+
+The whole project on one page: what was done, the key results and their limitations.
+
+[![Project poster](posters/poster_preview.png)](posters/poster.pdf)
+
+[Open the poster (PDF)](posters/poster.pdf) · [Poster and notebook on the website](https://tunahim.github.io/Topic-Modelling-NLP-for-Journal-Article-keywords-/)
+
+## About the project
+
 The objective of the current project is to extract different topics from text using topic modelling techniques. According to the literature, topic modelling is a statistical modeling approach employed in machine learning and natural language processing (NLP) that identifies latent patterns within a collection of texts. This project aims to implement various models to discover and analyze these topics.
 
 To accomplish this, several relevant literatures were reviewed and adapted codes were utilized. The earlier efforts in this domain are duly acknowledged in the references section. The code developed for this project can serve as a prototype for topic modelling using different models. The following steps were followed:
